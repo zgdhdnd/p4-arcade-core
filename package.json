@@ -1,0 +1,24 @@
+{
+	"name": "@jakechen/arcade-core",
+	"private": true,
+	"version": "1.0.0",
+	"description": "The rules of Liar's Dice, with no framework and no page.",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc",
+		"typecheck": "tsc --noEmit",
+		"test": "npm run build && node --test"
+	},
+	"devDependencies": {
+		"typescript": "^6.0.3"
+	}
+}
