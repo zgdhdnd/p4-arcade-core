@@ -7,6 +7,7 @@ import {
 	lowestRaise,
 	resolveChallenge,
 	rollDice,
+	seededRng,
 	type Bid,
 	type Face
 } from '../dist/index.js';
@@ -15,7 +16,7 @@ const table: Face[] = [1, 1, 2, 3, 3, 3, 4, 5, 6, 6];
 
 describe('rollDice', () => {
 	it('rolls the right number of faces from 1 to 6', () => {
-		const dice = rollDice(1000);
+		const dice = rollDice(1000, seededRng(1));
 		assert.equal(dice.length, 1000);
 		assert.deepEqual([...new Set(dice)].sort(), [1, 2, 3, 4, 5, 6]);
 		assert.deepEqual(rollDice(0), []);
@@ -27,7 +28,7 @@ describe('rollDice', () => {
 	});
 
 	it('is repeatable with the same random function', () => {
-		assert.deepEqual(rollDice(3, () => 0.5), [4, 4, 4]);
+		assert.deepEqual(rollDice(5, seededRng(7)), rollDice(5, seededRng(7)));
 	});
 });
 

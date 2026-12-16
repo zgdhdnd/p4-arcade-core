@@ -17,9 +17,6 @@ import {
 	type Ship
 } from '../dist/index.js';
 
-// Tests run against the compiled output, the same files npm users get.
-
-/** The fleet stacked in the top-left corner, one ship per row. */
 const fleet: Ship[] = FLEET.map(({ name, size }, row) => ({ name, size, x: 0, y: row, horizontal: true }));
 const board: BattleshipBoard = { ships: fleet, shots: [] };
 
