@@ -1,4 +1,4 @@
-# @jakechen/arcade-core
+# @zgdhdnd/arcade-core
 
 Pure game logic for **2048**, **Battleship** and **Liar's Dice**, with no framework and no DOM. Functions never change their inputs, so the package runs the same in Node, in the browser, or inside any UI framework.
 
@@ -7,13 +7,13 @@ It powers The Arcade, my course site. Battleship and Liar's Dice use the same fu
 ## Install
 
 ```bash
-npm install @jakechen/arcade-core
+npm install @zgdhdnd/arcade-core
 ```
 
 ## 2048
 
 ```js
-import { createBoard, spawn, move, canMove, hasMoves } from '@jakechen/arcade-core';
+import { createBoard, spawn, move, canMove, hasMoves } from '@zgdhdnd/arcade-core';
 
 let board = spawn(spawn(createBoard()));   // a 4×4 board with two starting tiles
 
@@ -55,7 +55,7 @@ move([[2, 2, 2, 2], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'left');
 ### Repeatable games
 
 ```js
-import { seededRng, spawn, createBoard } from '@jakechen/arcade-core';
+import { seededRng, spawn, createBoard } from '@zgdhdnd/arcade-core';
 
 const rng = seededRng(2048);
 const board = spawn(spawn(createBoard(), rng), rng);   // same two tiles every time
@@ -66,7 +66,7 @@ const board = spawn(spawn(createBoard(), rng), rng);   // same two tiles every t
 ## Battleship
 
 ```js
-import { createRandomBoard, isValidShot, updateBoard, isGameComplete, opponentView } from '@jakechen/arcade-core';
+import { createRandomBoard, isValidShot, updateBoard, isGameComplete, opponentView } from '@zgdhdnd/arcade-core';
 
 let board = createRandomBoard();          // five ships placed randomly, no shots yet
 
@@ -109,7 +109,7 @@ A Battleship board belongs to one player. It holds that player's ships and every
 ## Liar's Dice
 
 ```ts
-import { rollDice, isHigherBid, countMatching, resolveChallenge } from '@jakechen/arcade-core';
+import { rollDice, isHigherBid, countMatching, resolveChallenge } from '@zgdhdnd/arcade-core';
 
 rollDice(5, Math.random);                                              // → [3, 1, 6, 3, 2]
 isHigherBid({ quantity: 3, face: 5 }, { quantity: 3, face: 4 });       // → true
@@ -134,7 +134,7 @@ resolveChallenge({ quantity: 4, face: 3 }, [3, 1, 6, 3, 2]);
 `ClientMessage` is every message a browser may send, and `ServerMessage` is every message the server may send. Both are unions told apart by `type`, so TypeScript can check that each one is handled:
 
 ```ts
-import type { ServerMessage } from '@jakechen/arcade-core';
+import type { ServerMessage } from '@zgdhdnd/arcade-core';
 
 function receive(message: ServerMessage) {
   switch (message.type) {
