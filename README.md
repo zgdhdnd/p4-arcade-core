@@ -7,7 +7,7 @@ It powers The Arcade, my course site. Battleship and Liar's Dice use the same fu
 ## Install
 
 ```bash
-npm install @zgdhdnd/arcade-core
+npm install @zgdhdnd/arcade-core@1.4.0
 ```
 
 ## 2048
