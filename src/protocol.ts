@@ -5,6 +5,7 @@ type Empty = Record<string, never>;
 export type ClientMessage =
 	| { type: 'authenticate'; payload: { ticket: string } }
 	| { type: 'join'; payload: { roomId: string } }
+	| { type: 'watch'; payload: { roomId: string } }
 	| { type: 'start'; payload: Empty }
 	| { type: 'bid'; payload: Bid }
 	| { type: 'challenge'; payload: Empty }
@@ -17,7 +18,7 @@ export type ServerMessage =
 	| { type: 'error'; payload: { status: ErrorStatus; message: string } }
 	| { type: 'pong'; payload: Empty };
 
-export type ErrorStatus = 400 | 401 | 404 | 409 | 410 | 500;
+export type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 410 | 500;
 
 export type RoomStatus = 'lobby' | 'bidding' | 'reveal' | 'paused' | 'finished';
 
@@ -25,7 +26,7 @@ export interface RoomState {
 	id: string;
 	status: RoomStatus;
 	players: RoomPlayer[];
-	you: { id: string; dice: Face[] };
+	you: { id: string; dice: Face[] } | null;
 	round: number;
 	turn: string | null;
 	bid: PlacedBid | null;
@@ -64,9 +65,16 @@ export interface FinishedGame {
 	finishedAt: string;
 }
 
-export type RoomLookup = { status: 'active'; id: string } | { status: 'finished'; game: FinishedGame };
+export type RoomLookup = { status: 'active'; id: string; canJoin: boolean } | { status: 'finished'; game: FinishedGame };
+
+export interface RoomSummary {
+	id: string;
+	status: RoomStatus;
+	players: string[];
+}
 
 export interface RoomLists {
-	mine: { id: string; status: RoomStatus; players: string[] }[];
+	mine: RoomSummary[];
+	live: RoomSummary[];
 	finished: FinishedGame[];
 }
